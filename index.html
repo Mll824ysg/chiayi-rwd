@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嘉遊・嘉義 Chiayi｜走進木都，慢享桃城</title>
+
+    <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wood: {
+                            DEFAULT: '#8B5E3C',
+                            light: '#B0825D',
+                            dark: '#634026',
+                            soft: '#F4EDE6',
+                        },
+                        forest: {
+                            DEFAULT: '#2D4F3E',
+                            light: '#3E6B55',
+                            dark: '#1D3529',
+                            soft: '#EBF1EE',
+                        },
+                        cream: {
+                            DEFAULT: '#FAF7F2',
+                            card: '#FFFFFF',
+                            border: '#E5DDD3',
+                        },
+                        charcoal: {
+                            DEFAULT: '#2C2A29',
+                            muted: '#615C57',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling & base polish */
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        body {
+            background-color: #FAF7F2;
+            color: #2C2A29;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Filter button active transition */
+        .filter-btn.active {
+            background-color: #2D4F3E;
+            color: #FFFFFF;
+            border-color: #2D4F3E;
+            box-shadow: 0 4px 12px rgba(45, 79, 62, 0.25);
+        }
+        /* Attraction card hide/show transition */
+        .attraction-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+        }
+        .attraction-card.hidden-card {
+            display: none;
+        }
+        /* Subtle wood texture hero overlay */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(29, 53, 41, 0.94) 0%, rgba(45, 79, 62, 0.88) 55%, rgba(99, 64, 38, 0.9) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-wood-soft selection:text-wood-dark">
+
+    <!-- ======================================================================
+         1. Responsive Navbar
+         ====================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-cream-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#home" class="flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-full bg-forest text-cream flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-wood transition-colors">嘉</span>
+                <div class="flex flex-col leading-tight">
+                    <span class="font-serif font-bold text-lg text-charcoal tracking-wide">嘉遊・嘉義</span>
+                    <span class="text-[10px] tracking-[0.2em] text-wood uppercase font-medium">Chiayi City</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal-muted">
+                <a href="#about" class="hover:text-forest transition-colors py-1">城市印象</a>
+                <a href="#attractions" class="hover:text-forest transition-colors py-1">必訪景點</a>
+                <a href="#food" class="hover:text-forest transition-colors py-1">在地美食</a>
+                <a href="#itinerary" class="hover:text-forest transition-colors py-1">一日遊推薦</a>
+                <a href="#transport" class="hover:text-forest transition-colors py-1">交通方式</a>
+            </nav>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="menuBtn" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-wood-soft transition-colors focus:outline-none" aria-label="開啟選單" aria-expanded="false">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream border-b border-cream-border shadow-lg">
+            <nav class="flex flex-col px-6 py-4 space-y-3 text-base font-medium text-charcoal">
+                <a href="#about" class="mobile-link py-2 border-b border-cream-border/60 hover:text-forest">城市印象</a>
+                <a href="#attractions" class="mobile-link py-2 border-b border-cream-border/60 hover:text-forest">必訪景點</a>
+                <a href="#food" class="mobile-link py-2 border-b border-cream-border/60 hover:text-forest">在地美食</a>
+                <a href="#itinerary" class="mobile-link py-2 border-b border-cream-border/60 hover:text-forest">一日遊推薦</a>
+                <a href="#transport" class="mobile-link py-2 hover:text-forest">交通方式</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================================================================
+             2. Hero Section
+             ================================================================== -->
+        <section id="home" class="relative min-h-[92vh] pt-24 pb-16 flex items-center hero-bg text-cream overflow-hidden">
+            <!-- Decorative subtle rings -->
+            <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full border border-cream/10 pointer-events-none"></div>
+            <div class="absolute -left-20 bottom-10 w-72 h-72 rounded-full bg-wood/20 blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream/10 border border-cream/20 text-xs sm:text-sm tracking-widest mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-wood-light"></span>
+                        台灣・桃城慢旅指南
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-wide mb-6">
+                        走進木都，<br class="sm:hidden">慢享桃城
+                    </h1>
+                    <p class="text-cream/85 text-base sm:text-lg leading-relaxed mb-10 font-light">
+                        嘉義市是一座充滿溫度的百年木都。從阿里山森林鐵路的汽笛聲、檜木香氣繚繞的老建築，到街角飄香的火雞肉飯與手沖咖啡，邀你放慢腳步，細品這座城市的獨特魅力。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#attractions" class="px-7 py-3.5 rounded-full bg-wood hover:bg-wood-light text-white font-medium shadow-lg shadow-wood-dark/30 transition-all hover:-translate-y-0.5 inline-flex items-center gap-2">
+                            探索景點
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#food" class="px-7 py-3.5 rounded-full bg-transparent border border-cream/40 hover:bg-cream/10 text-cream font-medium transition-all hover:-translate-y-0.5">
+                            美食地圖
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             3. About Chiayi (城市印象 - 3 Columns)
+             ================================================================== -->
+        <section id="about" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-xs font-bold tracking-[0.2em] text-wood uppercase">About Chiayi</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">城市印象</h2>
+                    <div class="w-12 h-0.5 bg-wood mx-auto mb-4"></div>
+                    <p class="text-charcoal-muted text-sm sm:text-base">融合林業歷史、藝文美學與日常煙火氣的南國慢城</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pillar 1 -->
+                    <div class="reveal bg-cream-card rounded-2xl p-8 border border-cream-border shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 rounded-xl bg-forest-soft text-forest flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 17H4a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-1m-6 0v4m-4-4h8m-4-8l3 4H9l3-4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">阿里山門戶</h3>
+                        <p class="text-charcoal-muted text-sm leading-relaxed">
+                            作為阿里山林業鐵路的起點，嘉義市見證了百年林業的興衰與轉型。從市區出發，即可沿著歷史鐵道踏上一段通往雲海與神木的旅程。
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="reveal bg-cream-card rounded-2xl p-8 border border-cream-border shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 rounded-xl bg-wood-soft text-wood flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">百年木都</h3>
+                        <p class="text-charcoal-muted text-sm leading-relaxed">
+                            市區保留超過六千棟珍貴的木造老屋，近年更透過老屋修繕與青年進駐，讓檜木建築轉化為文創聚落、美術館與質感生活空間。
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="reveal bg-cream-card rounded-2xl p-8 border border-cream-border shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 rounded-xl bg-forest-soft text-forest flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4v2m4-2v2m4-2v2"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">咖啡與小吃之都</h3>
+                        <p class="text-charcoal-muted text-sm leading-relaxed">
+                            擁有全台灣密度數一數二的獨立咖啡館，加上傳承數十年的火雞肉飯、沙鍋魚頭與文化路夜市，每一條巷弄都是味蕾的驚喜。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             4. Attractions (必訪景點 - Filterable RWD Grid)
+             ================================================================== -->
+        <section id="attractions" class="py-20 md:py-28 bg-wood-soft/50 border-y border-cream-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="text-xs font-bold tracking-[0.2em] text-forest uppercase">Attractions</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">必訪景點</h2>
+                    <div class="w-12 h-0.5 bg-forest mx-auto mb-4"></div>
+                    <p class="text-charcoal-muted text-sm sm:text-base">點擊下方分類標籤，快速篩選你想探索的嘉義風景</p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" id="filterGroup">
+                    <button class="filter-btn active px-5 py-2 rounded-full text-sm font-medium border border-cream-border bg-cream-card text-charcoal hover:border-forest transition-all" data-filter="all">全部景點</button>
+                    <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-cream-border bg-cream-card text-charcoal hover:border-forest transition-all" data-filter="culture">文化歷史</button>
+                    <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-cream-border bg-cream-card text-charcoal hover:border-forest transition-all" data-filter="nature">自然風景</button>
+                    <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-cream-border bg-cream-card text-charcoal hover:border-forest transition-all" data-filter="local">在地生活</button>
+                </div>
+
+                <!-- Attractions Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="attractionsGrid">
+                    <!-- 1. 檜意森活村 -->
+                    <article class="attraction-card reveal bg-cream-card rounded-2xl overflow-hidden border border-cream-border shadow-sm hover:shadow-lg flex flex-col justify-between" data-category="culture">
+                        <div class="h-44 bg-gradient-to-br from-wood to-wood-dark p-6 flex flex-col justify-between text-cream relative overflow-hidden">
+                            <span class="self-start text-xs font-medium px-3 py-1 rounded-full bg-cream/20 backdrop-blur-sm">文化歷史</span>
+                            <h3 class="font-serif text-2xl font-bold tracking-wide">檜意森活村</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-5">
+                                全台最大的日式檜木建築群聚落，保留日治時期林業宿舍風貌。漫步其中可體驗和服、品茗、欣賞木工藝與文創選物。
+                            </p>
+                            <div class="flex items-center justify-between pt-4 border-t border-cream-border text-xs text-charcoal-muted">
+                                <span class="font-medium text-forest">⏱ 建議停留：1.5 - 2 小時</span>
+                                <span>東區林森東路</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. 阿里山森林鐵路車庫園區 -->
+                    <article class="attraction-card reveal bg-cream-card rounded-2xl overflow-hidden border border-cream-border shadow-sm hover:shadow-lg flex flex-col justify-between" data-category="culture">
+                        <div class="h-44 bg-gradient-to-br from-forest to-forest-dark p-6 flex flex-col justify-between text-cream relative overflow-hidden">
+                            <span class="self-start text-xs font-medium px-3 py-1 rounded-full bg-cream/20 backdrop-blur-sm">文化歷史</span>
+                            <h3 class="font-serif text-2xl font-bold tracking-wide leading-snug">阿里山森林鐵路<br>車庫園區</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-5">
+                                被譽為「大型火車博物館」，展示多輛退役蒸汽火車頭、柴油機關車與木造車廂，是鐵道迷與親子旅遊的必訪之地。
+                            </p>
+                            <div class="flex items-center justify-between pt-4 border-t border-cream-border text-xs text-charcoal-muted">
+                                <span class="font-medium text-forest">⏱ 建議停留：1 小時</span>
+                                <span>東區林森西路</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. 嘉義市立美術館 -->
+                    <article class="attraction-card reveal bg-cream-card rounded-2xl overflow-hidden border border-cream-border shadow-sm hover:shadow-lg flex flex-col justify-between" data-category="culture">
+                        <div class="h-44 bg-gradient-to-br from-[#6D5B4B] to-[#3E352D] p-6 flex flex-col justify-between text-cream relative overflow-hidden">
+                            <span class="self-start text-xs font-medium px-3 py-1 rounded-full bg-cream/20 backdrop-blur-sm">文化歷史</span>
+                            <h3 class="font-serif text-2xl font-bold tracking-wide">嘉義市立美術館</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-5">
+                                由原菸酒公賣局嘉義分局古蹟改建，以大面積木構與玻璃帷幕串聯新舊建築，白天與夜晚打燈後皆展現極致建築美學。
+                            </p>
+                            <div class="flex items-center justify-between pt-4 border-t border-cream-border text-xs text-charcoal-muted">
+                                <span class="font-medium text-forest">⏱ 建議停留：1.5 小時</span>
+                                <span>西區廣寧街</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. 嘉義公園與射日塔 -->
+                    <article class="attraction-card reveal bg-cream-card rounded-2xl overflow-hidden border border-cream-border shadow-sm hover:shadow-lg flex flex-col justify-between" data-category="nature">
+                        <div class="h-44 bg-gradient-to-br from-[#3E6B55] to-[#1D3529] p-6 flex flex-col justify-between text-cream relative overflow-hidden">
+                            <span class="self-start text-xs font-medium px-3 py-1 rounded-full bg-cream/20 backdrop-blur-sm">自然風景</span>
+                            <h3 class="font-serif text-2xl font-bold tracking-wide">嘉義公園與射日塔</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-5">
+                                擁有百年歷史的綠意公園，園內高 62 公尺的射日塔是嘉義地標，頂樓設有透明天空步道與景觀咖啡廳，可俯瞰全城風光。
+                            </p>
+                            <div class="flex items-center justify-between pt-4 border-t border-cream-border text-xs text-charcoal-muted">
+                                <span class="font-medium text-forest">⏱ 建議停留：1.5 小時</span>
+                                <span>東區啟明路</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 5. 蘭潭風景區與月影潭心 -->
+                    <article class="attraction-card reveal bg-cream-card rounded-2xl overflow-hidden border border-cream-border shadow-sm hover:shadow-lg flex flex-col justify-between" data-category="nature">
+                        <div class="h-44 bg-gradient-to-br from-[#3C5A6B] to-[#21333D] p-6 flex flex-col justify-between text-cream relative overflow-hidden">
+                            <span class="self-start text-xs font-medium px-3 py-1 rounded-full bg-cream/20 backdrop-blur-sm">自然風景</span>
+                            <h3 class="font-serif text-2xl font-bold tracking-wide leading-snug">蘭潭風景區與<br>月影潭心</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-5">
+                                嘉義人的後花園，環潭步道平緩優美。傍晚欣賞湖面夕陽後，可至「月影潭心」藝術裝置與音樂水舞感受浪漫夜色。
+                            </p>
+                            <div class="flex items-center justify-between pt-4 border-t border-cream-border text-xs text-charcoal-muted">
+                                <span class="font-medium text-forest">⏱ 建議停留：1 - 1.5 小時</span>
+                                <span>東區鹿寮里</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 6. 文化路觀光夜市 -->
+                    <article class="attraction-card reveal bg-cream-card rounded-2xl overflow-hidden border border-cream-border shadow-sm hover:shadow-lg flex flex-col justify-between" data-category="local">
+                        <div class="h-44 bg-gradient-to-br from-[#9C4A33] to-[#632D1E] p-6 flex flex-col justify-between text-cream relative overflow-hidden">
+                            <span class="self-start text-xs font-medium px-3 py-1 rounded-full bg-cream/20 backdrop-blur-sm">在地生活</span>
+                            <h3 class="font-serif text-2xl font-bold tracking-wide">文化路觀光夜市</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-5">
+                                嘉義最熱鬧的不夜城，從白天到深夜人聲鼎沸。集結沙鍋魚頭、火雞肉飯、豆花與各式特色小吃，展現最道地的在地活力。
+                            </p>
+                            <div class="flex items-center justify-between pt-4 border-t border-cream-border text-xs text-charcoal-muted">
+                                <span class="font-medium text-forest">⏱ 建議停留：2 小時</span>
+                                <span>東區文化路</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             5. Local Food (在地美食)
+             ================================================================== -->
+        <section id="food" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-xs font-bold tracking-[0.2em] text-wood uppercase">Local Food</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">在地必吃美食</h2>
+                    <div class="w-12 h-0.5 bg-wood mx-auto mb-4"></div>
+                    <p class="text-charcoal-muted text-sm sm:text-base">用味蕾認識嘉義，每一道都是在地人從小吃到大的經典滋味</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Food 1 -->
+                    <div class="reveal bg-cream-card p-7 rounded-2xl border border-cream-border hover:border-wood-light transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-serif text-xl font-bold text-charcoal">嘉義火雞肉飯</h3>
+                                <span class="text-2xl" aria-hidden="true">🍚</span>
+                            </div>
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-4">
+                                鮮嫩火雞肉絲鋪在粒粒分明的白飯上，淋上香濃雞油與油蔥酥，各家老店各有獨門醬汁比例，百吃不膩。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-wood-soft text-wood-dark font-medium">靈魂主食</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-forest-soft text-forest font-medium">油蔥香氣</span>
+                        </div>
+                    </div>
+
+                    <!-- Food 2 -->
+                    <div class="reveal bg-cream-card p-7 rounded-2xl border border-cream-border hover:border-wood-light transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-serif text-xl font-bold text-charcoal">林聰明沙鍋魚頭</h3>
+                                <span class="text-2xl" aria-hidden="true">🍲</span>
+                            </div>
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-4">
+                                傳承超過一甲子的排隊名店，以高湯熬煮大白菜、扁魚與沙茶，搭配炸得金黃酥脆的大頭鰱魚頭，湯頭濃郁甘甜。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-wood-soft text-wood-dark font-medium">人氣排隊</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-forest-soft text-forest font-medium">暖心湯品</span>
+                        </div>
+                    </div>
+
+                    <!-- Food 3 -->
+                    <div class="reveal bg-cream-card p-7 rounded-2xl border border-cream-border hover:border-wood-light transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-serif text-xl font-bold text-charcoal">御香屋葡萄柚綠茶</h3>
+                                <span class="text-2xl" aria-hidden="true">🍹</span>
+                            </div>
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-4">
+                                噴水圓環旁的傳奇手搖飲，杯中塞滿新鮮葡萄柚果粒，佐以清爽綠茶與一顆酸甜話梅，消暑解膩第一名。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-wood-soft text-wood-dark font-medium">必喝飲品</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-forest-soft text-forest font-medium">滿滿果粒</span>
+                        </div>
+                    </div>
+
+                    <!-- Food 4 -->
+                    <div class="reveal bg-cream-card p-7 rounded-2xl border border-cream-border hover:border-wood-light transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-serif text-xl font-bold text-charcoal">白醋涼麵</h3>
+                                <span class="text-2xl" aria-hidden="true">🍜</span>
+                            </div>
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-4">
+                                嘉義獨有的靈魂吃法！寬扁白麵淋上麻醬與稱為「白醋」的甜味美乃滋，再加一點蒜泥與辣油，清爽又開胃。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-wood-soft text-wood-dark font-medium">嘉義限定</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-forest-soft text-forest font-medium">消暑首選</span>
+                        </div>
+                    </div>
+
+                    <!-- Food 5 -->
+                    <div class="reveal bg-cream-card p-7 rounded-2xl border border-cream-border hover:border-wood-light transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-serif text-xl font-bold text-charcoal">豆花與粉粿冰</h3>
+                                <span class="text-2xl" aria-hidden="true">🍨</span>
+                            </div>
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-4">
+                                嘉義特色的「豆漿豆花」口感綿密、豆香十足；搭配手工 Q 彈粉粿與黑糖刨冰，是午後散步的最佳甜點。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-wood-soft text-wood-dark font-medium">在地甜點</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-forest-soft text-forest font-medium">豆漿湯底</span>
+                        </div>
+                    </div>
+
+                    <!-- Food 6 -->
+                    <div class="reveal bg-cream-card p-7 rounded-2xl border border-cream-border hover:border-wood-light transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-serif text-xl font-bold text-charcoal">文化路宵夜</h3>
+                                <span class="text-2xl" aria-hidden="true">🌙</span>
+                            </div>
+                            <p class="text-charcoal-muted text-sm leading-relaxed mb-4">
+                                入夜後的夜市美食一網打盡，無論是炭烤串燒、蚵仔煎、米糕還是半夜才開賣的宵夜火雞肉飯，讓人滿足而歸。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-wood-soft text-wood-dark font-medium">深夜食堂</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-forest-soft text-forest font-medium">越夜越熱鬧</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             6. One-Day Itinerary (一日遊行程建議 - Vertical Timeline)
+             ================================================================== -->
+        <section id="itinerary" class="py-20 md:py-28 bg-forest text-cream">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-xs font-bold tracking-[0.2em] text-wood-light uppercase">One-Day Itinerary</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">一日遊行程建議</h2>
+                    <div class="w-12 h-0.5 bg-wood-light mx-auto mb-4"></div>
+                    <p class="text-cream/80 text-sm sm:text-base">不趕行程的慢旅提案，輕鬆串聯嘉義市經典景點與美食</p>
+                </div>
+
+                <!-- Vertical Timeline -->
+                <div class="relative border-l-2 border-wood-light/50 ml-4 md:ml-8 space-y-10 pl-8 md:pl-12">
+                    <!-- Morning -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-wood-light ring-4 ring-forest"></span>
+                        <span class="inline-block text-xs font-bold tracking-wider text-wood-light bg-cream/10 px-3 py-1 rounded-full mb-2">上午 09:30 - 12:00</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold mb-2">檜意森活村 & 阿里山森林鐵路車庫園區</h3>
+                        <p class="text-cream/80 text-sm leading-relaxed">
+                            趁著早晨陽光柔和，先走訪充滿檜木香氣的日式宿舍群，再到鄰近的車庫園區欣賞百年蒸汽火車頭，開啟木都慢旅。
+                        </p>
+                    </div>
+
+                    <!-- Noon -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-wood-light ring-4 ring-forest"></span>
+                        <span class="inline-block text-xs font-bold tracking-wider text-wood-light bg-cream/10 px-3 py-1 rounded-full mb-2">中午 12:15 - 13:30</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold mb-2">在地火雞肉飯 & 葡萄柚綠茶</h3>
+                        <p class="text-cream/80 text-sm leading-relaxed">
+                            回到市區品嚐一碗熱騰騰的道地火雞肉飯與小菜，飯後順道買杯冰涼酸甜的葡萄柚綠茶，補充下午散步的能量。
+                        </p>
+                    </div>
+
+                    <!-- Afternoon -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-wood-light ring-4 ring-forest"></span>
+                        <span class="inline-block text-xs font-bold tracking-wider text-wood-light bg-cream/10 px-3 py-1 rounded-full mb-2">下午 14:00 - 17:30</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold mb-2">嘉義市立美術館 & 蘭潭風景區</h3>
+                        <p class="text-cream/80 text-sm leading-relaxed">
+                            午後先到美術館看展、在木構咖啡廳休憩片刻，接近傍晚時前往蘭潭散步賞夕陽，欣賞湖面與「月影潭心」的迷人倒影。
+                        </p>
+                    </div>
+
+                    <!-- Evening -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-wood-light ring-4 ring-forest"></span>
+                        <span class="inline-block text-xs font-bold tracking-wider text-wood-light bg-cream/10 px-3 py-1 rounded-full mb-2">晚上 18:30 - 21:00</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold mb-2">文化路觀光夜市美食巡禮</h3>
+                        <p class="text-cream/80 text-sm leading-relaxed">
+                            入夜後走進最熱鬧的文化路夜市，品嚐沙鍋魚頭、豆漿豆花與特色小吃，為充實的嘉義一日遊畫下美味句點。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             7. Transportation (交通方式 - 3 Columns)
+             ================================================================== -->
+        <section id="transport" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-xs font-bold tracking-[0.2em] text-wood uppercase">Transportation</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">交通方式</h2>
+                    <div class="w-12 h-0.5 bg-wood mx-auto mb-4"></div>
+                    <p class="text-charcoal-muted text-sm sm:text-base">市區景點集中，無論大眾運輸或慢騎單車都能輕鬆暢遊</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Transport 1 -->
+                    <div class="reveal bg-cream-card rounded-2xl p-8 border border-cream-border shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-wood-soft text-wood flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7h8m-8 4h8m-4 4v3m-6-3h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">高鐵嘉義站轉乘 BRT</h3>
+                        <p class="text-charcoal-muted text-sm leading-relaxed">
+                            搭乘高鐵至「嘉義站」後，憑當日高鐵票根即可免費轉乘嘉義 BRT 接駁公車，約 25 分鐘直達台鐵嘉義火車站前站。
+                        </p>
+                    </div>
+
+                    <!-- Transport 2 -->
+                    <div class="reveal bg-cream-card rounded-2xl p-8 border border-cream-border shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-forest-soft text-forest flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 17h16M6 17l-2 3m14-3l2 3M6 5h12a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">台鐵嘉義火車站</h3>
+                        <p class="text-charcoal-muted text-sm leading-relaxed">
+                            出站即是嘉義市中心精華區，步行 5 分鐘內可達嘉義市立美術館，周邊亦有多家機車租賃行與市區公車站牌，轉乘極為便利。
+                        </p>
+                    </div>
+
+                    <!-- Transport 3 -->
+                    <div class="reveal bg-cream-card rounded-2xl p-8 border border-cream-border shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-wood-soft text-wood flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 17a2 2 0 104 0 2 2 0 00-4 0zm10 0a2 2 0 104 0 2 2 0 00-4 0zM9 17h6m-7-7l2-3h4l2 3m-8 0h8"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">市區電動公車 / YouBike 2.0</h3>
+                        <p class="text-charcoal-muted text-sm leading-relaxed">
+                            市區設有「光林我嘉線（黃線）」與「中山幹線」電動公車串聯各大景點；搭配密集的 YouBike 2.0 站點，最適合慢騎探索巷弄。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         8. Footer
+         ====================================================================== -->
+    <footer class="bg-charcoal text-cream/80 py-12 px-4 text-center border-t border-charcoal">
+        <div class="max-w-7xl mx-auto">
+            <p class="font-serif text-xl font-bold text-cream tracking-wider mb-2">嘉遊・嘉義 Chiayi</p>
+            <p class="text-xs sm:text-sm text-cream/60 mb-6">走進木都，慢享桃城 — 探索森林鐵路、檜木建築與在地風味</p>
+            <div class="w-16 h-px bg-cream/20 mx-auto mb-6"></div>
+            <p class="text-xs text-cream/60">
+                © 2026 嘉遊・嘉義. RWD 網頁設計期末作業展示（Hosted on GitHub Pages）.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" aria-label="回到頂部" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-forest hover:bg-wood text-cream shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ======================================================================
+         JavaScript Interactivity
+         ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Hamburger Menu
+            const menuBtn = document.getElementById('menuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            const toggleMenu = () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                menuIconOpen.classList.toggle('hidden', !isHidden);
+                menuIconClose.classList.toggle('hidden', isHidden);
+                menuBtn.setAttribute('aria-expanded', !isHidden);
+            };
+
+            menuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+                });
+            });
+
+            // 2. Attractions Category Filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const attractionCards = document.querySelectorAll('.attraction-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active state
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    attractionCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.classList.remove('hidden-card');
+                            card.classList.add('active');
+                        } else {
+                            card.classList.add('hidden-card');
+                        }
+                    });
+                });
+            });
+
+            // 3. Scroll Reveal Animation (IntersectionObserver)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 4. Back to Top Button Visibility & Action
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                    backToTop.classList.add('opacity-100', 'translate-y-0');
+                } else {
+                    backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                    backToTop.classList.remove('opacity-100', 'translate-y-0');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
